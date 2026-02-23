@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { BookOpen, Lock } from 'lucide-react';
 import Layout from '@/components/Layout';
 import EarlyAccessModal from '@/components/EarlyAccessModal';
-import { SUBJECTS_BY_STREAM } from '@/data/mockData';
+import { SUBJECTS_BY_STREAM, SUBJECTS_CLASS_10 } from '@/data/mockData';
 
 function SubjectCard({ subject, isActive, onStartSession, onJoinEarlyAccess, index }) {
   return (

@@ -122,6 +122,49 @@ function StepSubjects({ stream, selected, onToggle, privacyAgreed, onPrivacyTogg
   );
 }
 
+function StepClass10Confirm({ privacyAgreed, onPrivacyToggle }) {
+  return (
+    <div>
+      <h2 className="text-2xl font-semibold tracking-tight text-gray-900 mb-1">Your subjects</h2>
+      <p className="text-sm text-[#6B7280] mb-7">
+        Class 10 subjects have been automatically assigned.
+      </p>
+      <div className="flex flex-col gap-3 mb-6">
+        {CLASS_10_SUBJECTS.map((sub) => (
+          <div key={sub} className="flex items-center gap-3 px-5 py-4 bg-white border border-[#E5E7EB] rounded-xl">
+            <div className="w-5 h-5 rounded bg-[#8B5CF6] flex items-center justify-center flex-shrink-0">
+              <Check size={11} className="text-white" />
+            </div>
+            <span className="text-sm font-medium text-[#374151]">{sub}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-start gap-3">
+        <div
+          data-testid="privacy-agree-checkbox"
+          role="checkbox"
+          aria-checked={privacyAgreed}
+          onClick={onPrivacyToggle}
+          className={`cursor-pointer mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-150 ${privacyAgreed ? 'border-[#8B5CF6] bg-[#8B5CF6]' : 'border-gray-300'}`}
+        >
+          {privacyAgreed && <Check size={11} className="text-white" />}
+        </div>
+        <span className="text-sm text-[#6B7280] cursor-pointer" onClick={onPrivacyToggle}>
+          I agree to the{' '}
+          <Link
+            to="/privacy"
+            onClick={(e) => e.stopPropagation()}
+            className="text-[#8B5CF6] hover:underline"
+            data-testid="privacy-policy-link"
+          >
+            Strido Privacy Policy
+          </Link>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function Onboarding() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);

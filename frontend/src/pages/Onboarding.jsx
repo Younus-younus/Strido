@@ -177,14 +177,21 @@ export default function Onboarding() {
   const canProceed = () => {
     if (step === 1) return !!form.board;
     if (step === 2) return !!form.class;
-    if (step === 3) return !!form.stream;
+    if (step === 3 && isClass10) return form.privacyAgreed;
+    if (step === 3 && !isClass10) return !!form.stream;
     if (step === 4) return form.subjects.length > 0 && form.privacyAgreed;
     return false;
   };
 
   const handleNext = () => {
-    if (step < 4) { setStep((s) => s + 1); return; }
-    localStorage.setItem('strido_user', JSON.stringify(form));
+    if (step === 2 && isClass10) {
+      setForm((f) => ({ ...f, subjects: CLASS_10_SUBJECTS, stream: '' }));
+      setStep(3);
+      return;
+    }
+    if (step < maxSteps) { setStep((s) => s + 1); return; }
+    const userData = { ...form, ...(isClass10 ? { subjects: CLASS_10_SUBJECTS, stream: '' } : {}) };
+    localStorage.setItem('strido_user', JSON.stringify(userData));
     navigate('/dashboard');
   };
 

@@ -76,9 +76,13 @@ export default function Dashboard() {
     if (!raw) { navigate('/onboarding'); return; }
     const parsed = JSON.parse(raw);
     setUser(parsed);
-    const allSubjects = SUBJECTS_BY_STREAM[parsed.stream] || [];
-    const filtered = allSubjects.filter((s) => parsed.subjects.includes(s.name));
-    setSubjects(filtered);
+    if (parsed.class === '10') {
+      setSubjects(SUBJECTS_CLASS_10);
+    } else {
+      const allSubjects = SUBJECTS_BY_STREAM[parsed.stream] || [];
+      const filtered = allSubjects.filter((s) => parsed.subjects.includes(s.name));
+      setSubjects(filtered);
+    }
   }, [navigate]);
 
   const handleStartSession = (subject) => {

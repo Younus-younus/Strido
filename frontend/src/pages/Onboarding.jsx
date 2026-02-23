@@ -170,6 +170,10 @@ export default function Onboarding() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ board: '', class: '', stream: '', subjects: [], privacyAgreed: false });
 
+  const isClass10 = form.class === '10';
+  const STEPS = isClass10 ? ['Board', 'Class', 'Confirm'] : ['Board', 'Class', 'Stream', 'Subjects'];
+  const maxSteps = STEPS.length;
+
   const canProceed = () => {
     if (step === 1) return !!form.board;
     if (step === 2) return !!form.class;

@@ -13,6 +13,9 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			'strido-purple': '#8B5CF6',
+  			'strido-orange': '#F97316',
+  			'strido-green': '#86C78A',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

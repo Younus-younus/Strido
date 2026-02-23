@@ -15,12 +15,23 @@ function SubjectCard({ subject, isActive, onStartSession, onJoinEarlyAccess, ind
       data-testid={`subject-card-${subject.id}`}
       className={`bg-white border border-[#E5E7EB] rounded-xl p-6 transition-shadow duration-200 ${isActive ? 'hover:shadow-md' : 'opacity-70'}`}
     >
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <BookOpen size={15} className={isActive ? 'text-[#8B5CF6]' : 'text-gray-400'} strokeWidth={1.5} />
           <h3 className="text-base font-semibold text-gray-900">{subject.name}</h3>
         </div>
         {!isActive && <Lock size={13} className="text-gray-400" strokeWidth={1.5} />}
+      </div>
+
+      <div className="flex items-center gap-3 mb-1">
+        <span className="text-xs text-[#6B7280]">
+          Mastery <span className="font-semibold text-gray-700" data-testid={`mastery-${subject.id}`}>{subject.mastery}%</span>
+        </span>
+        {subject.unclearTopics > 0 && (
+          <span className="text-xs text-amber-600 font-medium" data-testid={`unclear-${subject.id}`}>
+            {subject.unclearTopics} unclear
+          </span>
+        )}
       </div>
 
       <p className="text-xs text-[#6B7280] mb-5">{subject.currentChapter}</p>

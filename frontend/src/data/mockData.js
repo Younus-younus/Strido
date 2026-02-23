@@ -1,31 +1,31 @@
 export const SUBJECTS_CLASS_10 = [
-  { id: 'science', name: 'Science', progress: 30, currentChapter: 'Ch 3 — Atoms and Molecules', totalTopics: 10, completedTopics: 3 },
-  { id: 'mathematics', name: 'Mathematics', progress: 45, currentChapter: 'Ch 5 — Quadratic Equations', totalTopics: 12, completedTopics: 5 },
-  { id: 'social-science', name: 'Social Science', progress: 25, currentChapter: 'Ch 4 — Federalism', totalTopics: 8, completedTopics: 2 },
-  { id: 'english', name: 'English', progress: 65, currentChapter: 'Ch 2 — Nelson Mandela', totalTopics: 6, completedTopics: 4 },
+  { id: 'science', name: 'Science', progress: 30, currentChapter: 'Ch 3 — Atoms and Molecules', totalTopics: 10, completedTopics: 3, mastery: 64, unclearTopics: 4 },
+  { id: 'mathematics', name: 'Mathematics', progress: 45, currentChapter: 'Ch 5 — Quadratic Equations', totalTopics: 12, completedTopics: 5, mastery: 78, unclearTopics: 2 },
+  { id: 'social-science', name: 'Social Science', progress: 25, currentChapter: 'Ch 4 — Federalism', totalTopics: 8, completedTopics: 2, mastery: 55, unclearTopics: 6 },
+  { id: 'english', name: 'English', progress: 65, currentChapter: 'Ch 2 — Nelson Mandela', totalTopics: 6, completedTopics: 4, mastery: 88, unclearTopics: 1 },
 ];
 
 export const SUBJECTS_BY_STREAM = {
   Science: [
-    { id: 'physics', name: 'Physics', progress: 35, currentChapter: 'Ch 5 — Laws of Motion', totalTopics: 12, completedTopics: 4 },
-    { id: 'chemistry', name: 'Chemistry', progress: 60, currentChapter: 'Ch 3 — Periodic Table', totalTopics: 10, completedTopics: 6 },
-    { id: 'mathematics', name: 'Mathematics', progress: 25, currentChapter: 'Ch 7 — Integrals', totalTopics: 15, completedTopics: 4 },
-    { id: 'biology', name: 'Biology', progress: 50, currentChapter: 'Ch 9 — Cell Biology', totalTopics: 8, completedTopics: 4 },
-    { id: 'english', name: 'English', progress: 75, currentChapter: 'Ch 2 — The Last Lesson', totalTopics: 6, completedTopics: 5 },
+    { id: 'physics', name: 'Physics', progress: 35, currentChapter: 'Ch 5 — Laws of Motion', totalTopics: 12, completedTopics: 4, mastery: 72, unclearTopics: 3 },
+    { id: 'chemistry', name: 'Chemistry', progress: 60, currentChapter: 'Ch 3 — Periodic Table', totalTopics: 10, completedTopics: 6, mastery: 85, unclearTopics: 1 },
+    { id: 'mathematics', name: 'Mathematics', progress: 25, currentChapter: 'Ch 7 — Integrals', totalTopics: 15, completedTopics: 4, mastery: 58, unclearTopics: 5 },
+    { id: 'biology', name: 'Biology', progress: 50, currentChapter: 'Ch 9 — Cell Biology', totalTopics: 8, completedTopics: 4, mastery: 76, unclearTopics: 2 },
+    { id: 'english', name: 'English', progress: 75, currentChapter: 'Ch 2 — The Last Lesson', totalTopics: 6, completedTopics: 5, mastery: 90, unclearTopics: 0 },
   ],
   Commerce: [
-    { id: 'accountancy', name: 'Accountancy', progress: 40, currentChapter: 'Ch 4 — Depreciation', totalTopics: 12, completedTopics: 5 },
-    { id: 'business-studies', name: 'Business Studies', progress: 55, currentChapter: 'Ch 6 — Marketing', totalTopics: 9, completedTopics: 5 },
-    { id: 'economics', name: 'Economics', progress: 30, currentChapter: 'Ch 3 — Consumer Behaviour', totalTopics: 11, completedTopics: 3 },
-    { id: 'mathematics', name: 'Mathematics', progress: 20, currentChapter: 'Ch 5 — Linear Programming', totalTopics: 14, completedTopics: 3 },
-    { id: 'english', name: 'English', progress: 65, currentChapter: 'Ch 1 — The Tiger King', totalTopics: 7, completedTopics: 5 },
+    { id: 'accountancy', name: 'Accountancy', progress: 40, currentChapter: 'Ch 4 — Depreciation', totalTopics: 12, completedTopics: 5, mastery: 68, unclearTopics: 4 },
+    { id: 'business-studies', name: 'Business Studies', progress: 55, currentChapter: 'Ch 6 — Marketing', totalTopics: 9, completedTopics: 5, mastery: 79, unclearTopics: 2 },
+    { id: 'economics', name: 'Economics', progress: 30, currentChapter: 'Ch 3 — Consumer Behaviour', totalTopics: 11, completedTopics: 3, mastery: 62, unclearTopics: 5 },
+    { id: 'mathematics', name: 'Mathematics', progress: 20, currentChapter: 'Ch 5 — Linear Programming', totalTopics: 14, completedTopics: 3, mastery: 55, unclearTopics: 6 },
+    { id: 'english', name: 'English', progress: 65, currentChapter: 'Ch 1 — The Tiger King', totalTopics: 7, completedTopics: 5, mastery: 88, unclearTopics: 1 },
   ],
   Humanities: [
-    { id: 'history', name: 'History', progress: 45, currentChapter: 'Ch 4 — Industrial Revolution', totalTopics: 10, completedTopics: 5 },
-    { id: 'political-science', name: 'Political Science', progress: 35, currentChapter: 'Ch 5 — Electoral Politics', totalTopics: 9, completedTopics: 3 },
-    { id: 'geography', name: 'Geography', progress: 60, currentChapter: 'Ch 3 — Resources and Development', totalTopics: 8, completedTopics: 5 },
-    { id: 'economics', name: 'Economics', progress: 25, currentChapter: 'Ch 2 — Sectors of Economy', totalTopics: 11, completedTopics: 3 },
-    { id: 'english', name: 'English', progress: 80, currentChapter: 'Ch 1 — The Third Level', totalTopics: 6, completedTopics: 5 },
+    { id: 'history', name: 'History', progress: 45, currentChapter: 'Ch 4 — Industrial Revolution', totalTopics: 10, completedTopics: 5, mastery: 70, unclearTopics: 3 },
+    { id: 'political-science', name: 'Political Science', progress: 35, currentChapter: 'Ch 5 — Electoral Politics', totalTopics: 9, completedTopics: 3, mastery: 65, unclearTopics: 4 },
+    { id: 'geography', name: 'Geography', progress: 60, currentChapter: 'Ch 3 — Resources and Development', totalTopics: 8, completedTopics: 5, mastery: 81, unclearTopics: 2 },
+    { id: 'economics', name: 'Economics', progress: 25, currentChapter: 'Ch 2 — Sectors of Economy', totalTopics: 11, completedTopics: 3, mastery: 60, unclearTopics: 5 },
+    { id: 'english', name: 'English', progress: 80, currentChapter: 'Ch 1 — The Third Level', totalTopics: 6, completedTopics: 5, mastery: 85, unclearTopics: 1 },
   ],
 };
 

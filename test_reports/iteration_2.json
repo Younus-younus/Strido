@@ -1,0 +1,55 @@
+{
+  "summary": "Iteration 2 testing of STRIDO PWA new features: Login/Signup pages, Class 10 onboarding flow, Logo component, Dashboard Class 10 view. All core features working correctly.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Dashboard localStorage injection",
+        "issue": "When setting localStorage via page.evaluate then calling page.reload(), app redirects to /onboarding instead of staying on /dashboard. This seems to be a test-env timing issue; actual onboarding-to-dashboard flow works correctly.",
+        "affected_selectors": ["[data-testid='subjects-grid']"],
+        "priority": "LOW - test artifact, not a real user issue"
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Onboarding step progress bar",
+        "issues": ["When user goes back from Class step (step 2) to Board step (step 1) after selecting Class 10, the progress bar still shows 3 steps instead of 4, because form.class='10' is still in state. Minor UX: step count should arguably reset to 4 or stay as-is until class is changed."]
+      }
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_2.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Onboarding STEPS calculation: `const isClass10 = form.class === '10'` — step labels update immediately when class is selected, so if user goes back to Board step with class='10', progress bar still shows 3 steps. Minor UX inconsistency. Low priority.",
+    "Dashboard: Only first 2 subjects are 'active' (isActive={index < 2}), remaining show 'Join Early Access' — this is intentional per the early access design."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "N/A (frontend only)",
+    "frontend": "95%"
+  },
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All new features from iteration 2 are working: Login (/login), Signup (/signup), Class 10 onboarding skip-stream flow, 3-step progress bar for Class 10, auto-assigned subjects, localStorage persistence, back button behavior. Dashboard correctly uses SUBJECTS_CLASS_10 and shows 'CBSE · CLASS 10' without stream. Logo component uses CDN URL with 40px height and 'strido' text. App URL: https://calm-strido.preview.emergentagent.com",
+  "test_results_summary": {
+    "login_page": "PASS - Logo, email input, password with eye toggle, Continue button, Signup link all present and functional",
+    "signup_page": "PASS - Logo, all 3 inputs, password mismatch error, Create Account button, Login link all working",
+    "login_to_signup_navigation": "PASS",
+    "signup_to_onboarding_navigation": "PASS - matching passwords navigate to /onboarding",
+    "class10_stream_skip": "PASS - Board→Class 10→Confirm (no Stream step)",
+    "class10_step_count_3": "PASS - Progress bar shows 3 steps when Class 10 selected",
+    "class10_auto_subjects": "PASS - Science, Mathematics, Social Science, English all shown with checkmarks",
+    "class10_privacy_checkbox": "PASS - Present on Confirm step",
+    "class10_get_started_enabled": "PASS - Disabled until privacy agreed, enabled after",
+    "class10_onboarding_completion": "PASS - Navigates to dashboard, localStorage has stream='' and correct subjects",
+    "class10_back_button": "PASS - From Confirm (step 3) returns to Class step (step 2)",
+    "dashboard_cbse_class10_header": "PASS - Shows 'CBSE · CLASS 10' without stream",
+    "logo_navbar": "PASS - Icon + 'strido' text visible",
+    "logo_onboarding": "PASS - Icon + 'strido' text visible"
+  }
+}

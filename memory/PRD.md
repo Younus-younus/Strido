@@ -112,7 +112,16 @@
 - Early Access Modal: Email input → success message "You're on the early access list."
 - Redirects to `/onboarding` if no user data found
 
-### Session (`/session?subject=<name>`)
+### Session Improvements (February 2026)
+- **Block-by-block Learn flow**: ONE block visible at a time, animated transitions (framer-motion). Next Block → button advances. Progress bar shows X/4 and %.
+- **Locked window progression**: TEST locked until "Ready for Test", DOUBT locked until "Submit Test". Desktop: lock overlays. Mobile: disabled tabs with lock icon.
+- **"Preparing for a Test?" CTA**: Purple outline button in session header → opens "Rapid Revision Mode" modal (UI placeholder).
+- **Visual block**: 16:9 placeholder container (purple border, "Visual will appear here") shown when revealed.
+- **Exam Signal badge**: Bright green (#22C55E) rounded badge inside exam signal blocks.
+- **Submit Test button**: Added to TestWindow footer to unlock Doubt window.
+
+### Dashboard (February 2026)
+- Subject cards now show **Mastery %** (subtle gray text) and **Unclear Topics** count (amber) below subject name.
 - **Desktop**: 3-column split layout (Learn | Test | Doubt)
 - **Mobile**: Tab navigation switching between windows
 - **Learn Window**: 4 block types:

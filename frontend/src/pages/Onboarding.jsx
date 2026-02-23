@@ -233,9 +233,17 @@ export default function Onboarding() {
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
             {step === 1 && <StepBoard selected={form.board} onSelect={(v) => setForm((f) => ({ ...f, board: v }))} />}
-            {step === 2 && <StepClass selected={form.class} onSelect={(v) => setForm((f) => ({ ...f, class: v }))} />}
-            {step === 3 && <StepStream selected={form.stream} onSelect={(v) => setForm((f) => ({ ...f, stream: v, subjects: [] }))} />}
-            {step === 4 && (
+            {step === 2 && <StepClass selected={form.class} onSelect={(v) => setForm((f) => ({ ...f, class: v, subjects: [], stream: '' }))} />}
+            {step === 3 && isClass10 && (
+              <StepClass10Confirm
+                privacyAgreed={form.privacyAgreed}
+                onPrivacyToggle={() => setForm((f) => ({ ...f, privacyAgreed: !f.privacyAgreed }))}
+              />
+            )}
+            {step === 3 && !isClass10 && (
+              <StepStream selected={form.stream} onSelect={(v) => setForm((f) => ({ ...f, stream: v, subjects: [] }))} />
+            )}
+            {step === 4 && !isClass10 && (
               <StepSubjects
                 stream={form.stream}
                 selected={form.subjects}

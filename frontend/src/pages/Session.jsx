@@ -240,7 +240,7 @@ export default function Session() {
             <span className="hidden sm:inline text-xs text-[#6B7280]">— {SESSION_MOCK.topic}</span>
           </div>
           <div className="ml-auto">
-            <img src={LOGO} alt="Strido" className="h-6 w-auto" />
+            <Logo height={32} showText={false} />
           </div>
         </div>
       </header>

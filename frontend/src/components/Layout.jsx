@@ -16,7 +16,7 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-40 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link to="/dashboard" data-testid="nav-logo">
-            <img src={LOGO} alt="Strido" className="h-8 w-auto" />
+            <Logo height={40} showText />
           </Link>
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map(({ path, label }) => (

@@ -278,7 +278,7 @@ export default function Onboarding() {
               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
           }`}
         >
-          {step === 4 ? 'Get Started' : 'Next'}
+          {step === maxSteps ? 'Get Started' : 'Next'}
           <ArrowRight size={15} />
         </button>
       </div>

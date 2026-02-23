@@ -1,3 +1,10 @@
+export const SUBJECTS_CLASS_10 = [
+  { id: 'science', name: 'Science', progress: 30, currentChapter: 'Ch 3 — Atoms and Molecules', totalTopics: 10, completedTopics: 3 },
+  { id: 'mathematics', name: 'Mathematics', progress: 45, currentChapter: 'Ch 5 — Quadratic Equations', totalTopics: 12, completedTopics: 5 },
+  { id: 'social-science', name: 'Social Science', progress: 25, currentChapter: 'Ch 4 — Federalism', totalTopics: 8, completedTopics: 2 },
+  { id: 'english', name: 'English', progress: 65, currentChapter: 'Ch 2 — Nelson Mandela', totalTopics: 6, completedTopics: 4 },
+];
+
 export const SUBJECTS_BY_STREAM = {
   Science: [
     { id: 'physics', name: 'Physics', progress: 35, currentChapter: 'Ch 5 — Laws of Motion', totalTopics: 12, completedTopics: 4 },

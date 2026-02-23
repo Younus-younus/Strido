@@ -92,7 +92,12 @@
 - Used in: Layout nav, Onboarding header, Session header, Login/Signup pages.
 
 ### Onboarding (`/onboarding`)
-- 4-step progressive flow: Board → Class → Stream → Subjects
+- 4-step flow for Class 11/12: Board → Class → Stream → Subjects + Privacy
+- **3-step flow for Class 10**: Board → Class → Confirm (subjects auto-assigned)
+  - Auto-assigns: Science, Mathematics, Social Science, English
+  - Stream selection is skipped entirely
+  - Step progress bar dynamically shows 3 or 4 steps based on class
+- Animated step progress bar with framer-motion transitions
 - Animated step progress bar with framer-motion transitions
 - Multi-select subjects (per stream: Science/Commerce/Humanities)
 - Privacy Policy checkbox with link to `/privacy`

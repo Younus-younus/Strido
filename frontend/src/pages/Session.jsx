@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Eye, HelpCircle, AlertCircle, BookOpen } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Eye, HelpCircle, AlertCircle, BookOpen, Lock } from 'lucide-react';
 import { SESSION_MOCK } from '@/data/mockData';
 import Logo from '@/components/Logo';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 const TABS = ['Learn', 'Test', 'Doubt'];
 
 /* ── Learn Window ──────────────────────────────────── */
@@ -35,14 +36,22 @@ function VisualBlock({ block }) {
           {block.trigger}
         </button>
       ) : (
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="text-sm text-[#374151] leading-relaxed"
         >
-          {block.description}
-        </motion.p>
+          <div
+            data-testid="visual-placeholder"
+            className="relative w-full rounded-xl overflow-hidden border-2 border-[#8B5CF6]/20 bg-[#8B5CF6]/5 mb-3"
+            style={{ paddingBottom: '56.25%' }}
+          >
+            <div className="absolute inset-0 flex items-center justify-center">
+              <p className="text-sm font-medium text-[#8B5CF6]/50">Visual will appear here</p>
+            </div>
+          </div>
+          <p className="text-sm text-[#374151] leading-relaxed">{block.description}</p>
+        </motion.div>
       )}
     </div>
   );
@@ -65,10 +74,11 @@ function PredictionBlock({ block }) {
 
 function ExamSignalBlock({ block }) {
   return (
-    <div data-testid="block-exam-signal" className="bg-[#86C78A]/10 border border-[#86C78A]/30 rounded-xl p-5">
+    <div data-testid="block-exam-signal" className="bg-[#dcfce7] border border-[#86efac] rounded-xl p-5">
       <div className="flex items-center gap-2 mb-2">
-        <AlertCircle size={14} className="text-[#4a8f4d]" strokeWidth={1.5} />
-        <span className="text-xs font-medium uppercase tracking-widest text-[#4a8f4d]">{block.signal}</span>
+        <span className="bg-[#22C55E] text-white text-xs font-semibold px-2.5 py-0.5 rounded-full" data-testid="exam-signal-badge">
+          Exam Signal
+        </span>
       </div>
       <p className="text-sm font-semibold text-gray-900 mb-1">{block.title}</p>
       <p className="text-sm text-[#374151] leading-relaxed">{block.content}</p>

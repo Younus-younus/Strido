@@ -86,8 +86,13 @@ function ExamSignalBlock({ block }) {
   );
 }
 
-function LearnWindow({ onReadyForTest }) {
+function LearnWindow({ blockIndex, onNextBlock, onReadyForTest }) {
   const { learn } = SESSION_MOCK;
+  const blocks = learn.blocks;
+  const block = blocks[blockIndex];
+  const isLastBlock = blockIndex === blocks.length - 1;
+  const progress = Math.round(((blockIndex + 1) / blocks.length) * 100);
+
   return (
     <div className="flex flex-col h-full" data-testid="learn-window">
       <div className="p-5 border-b border-[#E5E7EB] bg-white">
@@ -95,24 +100,57 @@ function LearnWindow({ onReadyForTest }) {
         <h2 className="text-base font-semibold text-gray-900">{SESSION_MOCK.topic}</h2>
         <p className="text-xs text-[#6B7280]">{SESSION_MOCK.chapter}</p>
       </div>
-      <div className="flex-1 overflow-y-auto p-5 space-y-4">
-        {learn.blocks.map((block, i) => (
-          <div key={i}>
+
+      <div className="flex-1 overflow-y-auto p-5">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={blockIndex}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+          >
             {block.type === 'explanation_segment' && <ExplanationBlock block={block} />}
             {block.type === 'visual_moment' && <VisualBlock block={block} />}
             {block.type === 'prediction_prompt' && <PredictionBlock block={block} />}
             {block.type === 'exam_signal' && <ExamSignalBlock block={block} />}
-          </div>
-        ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
-      <div className="p-5 border-t border-[#E5E7EB] bg-white">
-        <button
-          data-testid="ready-for-test-btn"
-          onClick={onReadyForTest}
-          className="w-full bg-[#F97316] hover:bg-orange-600 text-white py-3 rounded-lg text-sm font-medium transition-colors duration-150 active:scale-95"
-        >
-          Ready for Test
-        </button>
+
+      {/* Learn progress */}
+      <div className="px-5 py-3 border-t border-[#E5E7EB] bg-white">
+        <div className="flex justify-between text-xs text-[#6B7280] mb-1.5">
+          <span>Learn Progress</span>
+          <span>{blockIndex + 1} / {blocks.length}</span>
+        </div>
+        <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-[#8B5CF6] rounded-full transition-all duration-500"
+            style={{ width: `${progress}%` }}
+            data-testid="learn-progress-bar"
+          />
+        </div>
+      </div>
+
+      <div className="px-5 pb-5">
+        {!isLastBlock ? (
+          <button
+            data-testid="next-block-btn"
+            onClick={onNextBlock}
+            className="w-full bg-[#F97316] hover:bg-orange-600 text-white py-3 rounded-lg text-sm font-medium transition-colors duration-150 active:scale-95"
+          >
+            Next Block →
+          </button>
+        ) : (
+          <button
+            data-testid="ready-for-test-btn"
+            onClick={onReadyForTest}
+            className="w-full bg-[#F97316] hover:bg-orange-600 text-white py-3 rounded-lg text-sm font-medium transition-colors duration-150 active:scale-95"
+          >
+            Ready for Test
+          </button>
+        )}
       </div>
     </div>
   );
@@ -145,7 +183,7 @@ function MCQCard({ q, index }) {
   );
 }
 
-function TestWindow() {
+function TestWindow({ onSubmitTest }) {
   const { test } = SESSION_MOCK;
   return (
     <div className="flex flex-col h-full" data-testid="test-window">
@@ -182,6 +220,15 @@ function TestWindow() {
           </div>
         </div>
         <p className="text-xs text-center text-gray-400 py-2">AI-powered answer review — coming soon</p>
+      </div>
+      <div className="p-5 border-t border-[#E5E7EB] bg-white">
+        <button
+          data-testid="submit-test-btn"
+          onClick={onSubmitTest}
+          className="w-full bg-[#F97316] hover:bg-orange-600 text-white py-3 rounded-lg text-sm font-medium transition-colors duration-150 active:scale-95"
+        >
+          Submit Test
+        </button>
       </div>
     </div>
   );

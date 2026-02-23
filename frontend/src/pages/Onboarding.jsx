@@ -198,7 +198,7 @@ export default function Onboarding() {
   return (
     <div className="min-h-screen bg-[#F9FAFB] flex flex-col">
       <div className="px-6 pt-6 pb-0">
-        <img src={LOGO} alt="Strido" className="h-8 w-auto" />
+        <Logo height={40} showText />
       </div>
 
       {/* Step progress */}

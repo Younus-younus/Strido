@@ -79,6 +79,18 @@
 
 ## What's Been Implemented (February 2026)
 
+## What's Been Implemented (February 2026)
+
+### Auth Pages (UI-only)
+- **Login** (`/login`): Email + password with show/hide toggle, orange Continue CTA, link to Sign Up. Navigates to /onboarding (placeholder).
+- **Signup** (`/signup`): Email + password + confirm password, password mismatch validation, orange Create Account CTA, link to Log In. Navigates to /onboarding (placeholder).
+- Both pages use the Logo component with new icon mark.
+
+### Logo Component (`src/components/Logo.jsx`)
+- Centralized logo: swappable via single `LOGO_MARK_URL` constant.
+- Displays new icon mark (40px) + "strido" text side by side.
+- Used in: Layout nav, Onboarding header, Session header, Login/Signup pages.
+
 ### Onboarding (`/onboarding`)
 - 4-step progressive flow: Board → Class → Stream → Subjects
 - Animated step progress bar with framer-motion transitions

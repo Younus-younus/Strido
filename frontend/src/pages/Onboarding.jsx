@@ -3,9 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ArrowRight, ArrowLeft } from 'lucide-react';
 import { SUBJECTS_LIST_BY_STREAM } from '@/data/mockData';
+import Logo from '@/components/Logo';
 
-const LOGO = 'https://customer-assets.emergentagent.com/job_calm-strido/artifacts/5hyoja68_Strido%20logo%20.png';
-const STEPS = ['Board', 'Class', 'Stream', 'Subjects'];
+const CLASS_10_SUBJECTS = ['Science', 'Mathematics', 'Social Science', 'English'];
 
 function SelectCard({ label, selected, onSelect, testId }) {
   return (

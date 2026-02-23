@@ -3,8 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Eye, HelpCircle, AlertCircle, BookOpen } from 'lucide-react';
 import { SESSION_MOCK } from '@/data/mockData';
-
-const LOGO = 'https://customer-assets.emergentagent.com/job_calm-strido/artifacts/5hyoja68_Strido%20logo%20.png';
+import Logo from '@/components/Logo';
 const TABS = ['Learn', 'Test', 'Doubt'];
 
 /* ── Learn Window ──────────────────────────────────── */

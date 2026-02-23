@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, BookOpen, Settings } from 'lucide-react';
-
-const LOGO = 'https://customer-assets.emergentagent.com/job_calm-strido/artifacts/5hyoja68_Strido%20logo%20.png';
+import Logo from '@/components/Logo';
 
 const navItems = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },

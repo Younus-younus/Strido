@@ -1,0 +1,158 @@
+{
+  "brand_identity": {
+    "name": "STRIDO",
+    "mission": "Structured study session system with a calm, focused learning experience.",
+    "core_values": ["Calm", "Focus", "Structure", "Minimalism"],
+    "tone": "Academic, Serious, Encouraging, Distraction-Free",
+    "target_audience": "Indian high school students (Class 10-12, CBSE/JKBOSE)"
+  },
+  "typography": {
+    "font_family": {
+      "primary": "Inter, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "scaling": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold tracking-tight",
+      "h4": "text-xl md:text-2xl font-medium tracking-tight",
+      "body_lg": "text-lg leading-relaxed text-gray-700",
+      "body_base": "text-base leading-relaxed text-gray-600",
+      "caption": "text-xs font-medium uppercase tracking-widest text-gray-500"
+    },
+    "rules": [
+      "Use 'tracking-tight' (-0.02em) for all Headings to make Inter feel premium.",
+      "Use 'tracking-widest' (0.1em) for all OVERLINES and tiny labels.",
+      "Never use pure black text. Use Gray-900 (#111827) for headings and Gray-600 (#4B5563) for body.",
+      "Limit font weights to: 400 (Regular), 500 (Medium), 600 (SemiBold). Avoid ExtraBold unless for massive hero numbers."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": "#8B5CF6",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F3F4F6",
+      "secondary_foreground": "#1F2937",
+      "accent": "#F97316",
+      "accent_foreground": "#FFFFFF",
+      "success": "#86C78A",
+      "background": "#F9FAFB",
+      "card": "#FFFFFF",
+      "text_primary": "#374151",
+      "text_secondary": "#6B7280",
+      "border": "#E5E7EB"
+    },
+    "usage_rules": [
+      "PRIMARY (Purple #8B5CF6): Use for Brand Logic, Active States, and Headers.",
+      "ACCENT (Orange #F97316): Use STRICTLY for Primary CTAs (Start Session, Join). Never for decoration.",
+      "SUCCESS (Green #86C78A): Use for 'Completed', 'Correct', 'Signal Tags'.",
+      "BACKGROUND: Always #F9FAFB. Never pure white for the page background.",
+      "CARDS: Always #FFFFFF with a 1px border (#E5E7EB) and subtle shadow."
+    ]
+  },
+  "layout_system": {
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8 md:gap-16",
+      "component_gap": "gap-4"
+    },
+    "grids": {
+      "dashboard_bento": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "session_layout": "grid grid-cols-1 lg:grid-cols-3 h-[calc(100vh-4rem)] gap-0 divide-x divide-gray-200"
+    },
+    "border_radius": {
+      "card": "rounded-xl",
+      "button": "rounded-lg",
+      "input": "rounded-md"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-accent hover:bg-orange-600 text-white shadow-sm transition-all active:scale-95",
+      "secondary": "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-gray-900",
+      "ghost": "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
+    },
+    "cards": {
+      "base": "bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200 rounded-xl p-6",
+      "interactive": "cursor-pointer hover:border-primary/50 transition-colors"
+    },
+    "inputs": {
+      "default": "bg-white border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary rounded-md px-3 py-2 text-sm"
+    }
+  },
+  "visual_enhancers": {
+    "textures": [
+      "Use a subtle noise overlay on the #F9FAFB background to reduce digital sterility.",
+      "opacity-50 mix-blend-multiply"
+    ],
+    "shadows": {
+      "soft": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "float": "0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)"
+    },
+    "glassmorphism": "Not recommended for this strict minimalist theme. Use solid colors with borders."
+  },
+  "media": {
+    "image_style": "Minimalist, high-key (bright), abstract or organized workspace. No cartoons.",
+    "icons": "Lucide React (Stroke width 1.5px)",
+    "image_urls": {
+      "hero_abstract": "https://images.unsplash.com/photo-1567457483108-c71174599bc6?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "workspace_calm": "https://images.pexels.com/photos/34689887/pexels-photo-34689887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "texture_clean": "https://images.unsplash.com/photo-1576842234179-523181b29d79?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "books_shelf": "https://images.unsplash.com/photo-1765371513044-33423dd85c25?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  },
+  "motion": {
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease: 'easeOut' }}",
+    "micro_interactions": {
+      "hover_lift": "hover:-translate-y-1 transition-transform duration-200",
+      "button_press": "active:scale-95"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text-gray-500 is only used for non-essential text. Use text-gray-700 for reading.",
+    "focus_states": "All interactive elements must have a visible focus ring (ring-2 ring-primary ring-offset-2).",
+    "touch_targets": "Minimum 44px for all mobile interactions."
+  },
+  "page_specific_guidelines": {
+    "onboarding": {
+      "structure": "Single centered card layout. Progressive disclosure (step-by-step).",
+      "key_elements": "Step Progress Bar (Top), Big Selection Cards (Middle), 'Next' Button (Bottom Right)."
+    },
+    "dashboard": {
+      "structure": "Bento Grid System.",
+      "widgets": [
+        "Progress Summary (Large Card)",
+        "Subject Cards (Medium Cards)",
+        "Daily Streak (Small Card)",
+        "Locked Early Access (Dimmed Card)"
+      ]
+    },
+    "session": {
+      "structure": "Distraction-Free Mode.",
+      "mobile": "Tab Navigation [Learn | Test | Doubt]",
+      "desktop": "Three-Column Split Layout"
+    }
+  },
+  "instructions_to_main_agent": [
+    "YOU MUST USE THE 'Inter' FONT FOR EVERYTHING, BUT ADJUST TRACKING/WEIGHT AS SPECIFIED.",
+    "DO NOT CREATE GRADIENTS. Stick to flat, solid colors for a 'Swiss Design' feel.",
+    "USE 'lucide-react' for all icons.",
+    "USE 'framer-motion' for all transitions.",
+    "Strictly adhere to the Orange CTA vs Purple Brand rule.",
+    "Implement the 'Early Access' modal with a clean email input field.",
+    "Use the provided image URLs for empty states or subtle backgrounds."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) only where specified (modals/toasts)",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute."
+  ]
+}

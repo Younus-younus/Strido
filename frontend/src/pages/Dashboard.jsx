@@ -110,7 +110,7 @@ export default function Dashboard() {
           data-testid="dashboard-header"
         >
           <p className="text-xs font-medium uppercase tracking-widest text-[#6B7280] mb-1.5">
-            {user.board} · Class {user.class} · {user.stream}
+            {user.board} · Class {user.class}{user.stream ? ` · ${user.stream}` : ''}
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900">{getGreeting()}</h1>
           <p className="text-[#6B7280] mt-1 text-sm">Pick a subject and begin your session.</p>
